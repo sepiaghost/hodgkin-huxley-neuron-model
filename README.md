@@ -81,11 +81,28 @@ source("scripts/03_refractory_period.R")
 
 ## Results
 
-*(Fill in after running — replace with your actual numbers.)*
+All numbers below are read from the CSVs in `results/`.
 
-- Peak voltage reached during the action potential: ___ mV
-- Rheobase (minimum current to fire a spike): ___ µA/cm²
-- Absolute refractory period: ___ ms
+| Measure | Result | Protocol |
+|---|---|---|
+| Peak voltage | **39.1 mV** at t = 7.5 ms | 10 µA/cm² pulse at t = 5–6 ms (`01_hh_model_core.R`) |
+| After-hyperpolarization | minimum **−76.2 mV**, below the −65 mV rest | same run |
+| Rheobase | **2.5 µA/cm²** (no spike at 2.0) | 200 ms constant current, swept 0–20 in 0.5 steps (`02_fi_curve.R`) |
+| Onset of repetitive firing | firing rate jumps from **10 Hz at 6.0 to 55 Hz at 6.5 µA/cm²**, then rises slowly to 90 Hz at 20 | same sweep |
+| Refractory period for the test pulse | second spike **fails at delays ≤ 12 ms, fires from 12.5 ms** | two identical 15 µA/cm², 1 ms pulses, delay swept 1–25 ms in 0.5 steps (`03_refractory_period.R`) |
+
+- **Rheobase and the F-I curve.** Between 2.5 and 5.5 µA/cm² the neuron fires a
+  single spike at current onset and then stays quiet (one spike in 200 ms shows up
+  as 5 Hz). Sustained firing appears abruptly: the rate jumps to 55 Hz rather than
+  ramping up from zero. That discontinuity is the "Type II" behaviour the classic
+  Hodgkin-Huxley model is known for.
+- **Refractory period.** Because the second pulse has a fixed strength, the
+  12–12.5 ms boundary measures the refractory period *for a 15 µA/cm² pulse*. It
+  includes part of the relative refractory period, when a stronger pulse could
+  still fire the neuron. Isolating the absolute refractory period would need the
+  same sweep repeated with increasing pulse amplitudes.
+- Grid resolution is 0.5 µA/cm² for current and 0.5 ms for delay, so each
+  threshold is known only to within one step.
 
 ![Action potential](figures/action_potential.png)
 ![Gating variable dynamics](figures/gating_variables.png)
